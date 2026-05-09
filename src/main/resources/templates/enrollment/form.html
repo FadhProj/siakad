@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Enrollment Form</title>
+</head>
+
+<body>
+
+<div th:replace="fragments/navbar :: navbar"></div>
+
+<h1>Enrollment Form</h1>
+
+<form th:action="@{/enrollment/save}" method="post">
+
+    <div>
+        <label>Student</label>
+
+        <select name="studentId">
+
+            <option
+                th:each="student : ${students}"
+                th:value="${student.id}"
+                th:text="${student.name}">
+            </option>
+
+        </select>
+    </div>
+
+    <br>
+
+    <div>
+        <label>Class Group</label>
+
+        <select name="classGroupId">
+
+            <option
+                th:each="cg : ${classGroups}"
+                th:value="${cg.id}"
+                th:text="${cg.name}">
+            </option>
+
+        </select>
+    </div>
+
+    <br>
+
+    <div>
+        <label>Semester</label>
+
+        <input type="text" name="semester">
+    </div>
+
+    <br>
+
+    <button type="submit">
+        Save Enrollment
+    </button>
+
+</form>
+
+</body>
+</html>

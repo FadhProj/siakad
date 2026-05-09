@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body>
+
+<nav th:fragment="navbar"
+     style="padding:10px; background:#ddd;">
+
+    <a th:href="@{/}">
+        Dashboard
+    </a>
+
+    |
+
+    <a th:href="@{/enrollment/form}">
+        Enroll Course
+    </a>
+
+    |
+
+    <a th:href="@{/enrollment/list}">
+        My Enrollments
+    </a>
+
+</nav>
+
+</body>
+</html>
